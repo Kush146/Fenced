@@ -1,0 +1,32 @@
+{
+  "name": "fenced",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A crash-safe distributed task queue on PostgreSQL. Fencing tokens for zombie workers, two-layer idempotency for effectively-exactly-once side effects.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "migrate": "psql \"${DATABASE_URL:-postgres://fenced:fenced@localhost:5432/fenced}\" -v ON_ERROR_STOP=1 -f migrations/001_init.sql",
+    "api": "tsx api.ts",
+    "worker": "tsx worker.ts",
+    "reaper": "tsx reaper.ts",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down -v"
+  },
+  "dependencies": {
+    "dotenv": "17.4.2",
+    "express": "5.2.1",
+    "pg": "8.22.0"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "26.1.1",
+    "@types/pg": "8.20.0",
+    "tsx": "4.23.1",
+    "typescript": "5.9.3"
+  }
+}
